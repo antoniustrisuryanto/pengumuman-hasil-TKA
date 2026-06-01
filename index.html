@@ -240,13 +240,13 @@ async function loadData(){
         const cols = row.split(",");
 
         return{
-            nomorPeserta : cols[1]?.replace(/"/g,'').trim(),
-            nisn         : cols[2]?.replace(/"/g,'').trim(),
-            nama         : cols[3]?.replace(/"/g,'').trim(),
-            ttl          : cols[4]?.replace(/"/g,'').trim(),
-            matematika   : cols[5]?.replace(/"/g,'').trim(),
-            bahasa       : cols[6]?.replace(/"/g,'').trim(),
-            download     : cols[7]?.replace(/"/g,'').trim()
+            nomorPeserta : cols[2]?.replace(/"/g,'').trim(),
+            nisn         : cols[3]?.replace(/"/g,'').trim(),
+            nama         : cols[4]?.replace(/"/g,'').trim(),
+            ttl          : cols[5]?.replace(/"/g,'').trim(),
+            matematika   : cols[6]?.replace(/"/g,'').trim(),
+            bahasa       : cols[7]?.replace(/"/g,'').trim(),
+            download     : cols[8]?.replace(/"/g,'').trim()
         };
 
     });
