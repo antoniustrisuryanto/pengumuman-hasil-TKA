@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pengumuman Hasil TKA 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f4c81,#1e88e5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    overflow:hidden;
+}
+
+.header{
+    background:#0f4c81;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.header img{
+    width:90px;
+    margin-bottom:10px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.header h2{
+    font-size:16px;
+    font-weight:400;
+}
+
+.content{
+    padding:30px;
+}
+
+.login-box{
+    text-align:center;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    margin-top:10px;
+}
+
+.login-box button{
+    margin-top:15px;
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#1565c0;
+    color:white;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-box button:hover{
+    background:#0d47a1;
+}
+
+.result{
+    display:none;
+}
+
+.card{
+    background:#f8fbff;
+    border-left:5px solid #1565c0;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+.label{
+    font-weight:600;
+    color:#1565c0;
+}
+
+.download-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    margin-top:20px;
+    font-weight:600;
+}
+
+.download-btn:hover{
+    background:#1b5e20;
+}
+
+.error{
+    color:red;
+    margin-top:15px;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    background:#f5f5f5;
+    font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <!-- Ganti dengan logo sekolah -->
+        <img src="logo.png" alt="Logo Sekolah">
+
+        <h1>PENGUMUMAN HASIL TKA 2026</h1>
+        <h2>SMP Xaverius 1 Bandar Lampung</h2>
+
+    </div>
+
+    <div class="content">
+
+        <div id="loginSection" class="login-box">
+
+            <h3>Login Menggunakan NISN</h3>
+
+            <input
+                type="text"
+                id="nisn"
+                placeholder="Masukkan NISN">
+
+            <button onclick="cekData()">
+                Lihat Hasil TKA
+            </button>
+
+            <div id="error" class="error"></div>
+
+        </div>
+
+        <div id="result" class="result">
+
+            <div class="card">
+                <span class="label">Nomor Peserta:</span>
+                <span id="nomorPeserta"></span>
+            </div>
+
+            <div class="card">
+                <span class="label">NISN:</span>
+                <span id="nisnResult"></span>
+            </div>
+
+            <div class="card">
+                <span class="label">Nama Peserta:</span>
+                <span id="nama"></span>
+            </div>
+
+            <div class="card">
+                <span class="label">Tempat, Tanggal Lahir:</span>
+                <span id="ttl"></span>
+            </div>
+
+            <div class="card">
+                <span class="label">Nilai Matematika:</span>
+                <span id="matematika"></span>
+            </div>
+
+            <div class="card">
+                <span class="label">Nilai Bahasa Indonesia:</span>
+                <span id="bahasa"></span>
+            </div>
+
+            <a
+                id="downloadBtn"
+                class="download-btn"
+                target="_blank">
+                Download Hasil TKA
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 SMP Xaverius 1 Bandar Lampung
+    </div>
+
+</div>
+
+<script>
+
+const csvUrl =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vQzSiBeix9HBqvYVurBtM1fecycPC6ZQnUsyF2CnLq45gNyOGqnSQU2SNKAX7HUUcRint1QdU3LjNRy/pub?output=csv";
+
+let siswaData = [];
+
+async function loadData(){
+
+    const response = await fetch(csvUrl);
+    const csv = await response.text();
+
+    const rows = csv.split("\n");
+
+    siswaData = rows.slice(1).map(row=>{
+
+        const cols = row.split(",");
+
+        return{
+            nomorPeserta : cols[1]?.replace(/"/g,'').trim(),
+            nisn         : cols[2]?.replace(/"/g,'').trim(),
+            nama         : cols[3]?.replace(/"/g,'').trim(),
+            ttl          : cols[4]?.replace(/"/g,'').trim(),
+            matematika   : cols[5]?.replace(/"/g,'').trim(),
+            bahasa       : cols[6]?.replace(/"/g,'').trim(),
+            download     : cols[7]?.replace(/"/g,'').trim()
+        };
+
+    });
+
+}
+
+async function cekData(){
+
+    if(siswaData.length===0){
+        await loadData();
+    }
+
+    const nisn = document
+        .getElementById("nisn")
+        .value
+        .trim();
+
+    const siswa = siswaData.find(
+        item => item.nisn === nisn
+    );
+
+    if(!siswa){
+
+        document.getElementById("error").innerHTML =
+            "NISN tidak ditemukan.";
+
+        document.getElementById("result").style.display="none";
+
+        return;
+    }
+
+    document.getElementById("error").innerHTML = "";
+
+    document.getElementById("nomorPeserta").innerText =
+        siswa.nomorPeserta;
+
+    document.getElementById("nisnResult").innerText =
+        siswa.nisn;
+
+    document.getElementById("nama").innerText =
+        siswa.nama;
+
+    document.getElementById("ttl").innerText =
+        siswa.ttl;
+
+    document.getElementById("matematika").innerText =
+        siswa.matematika;
+
+    document.getElementById("bahasa").innerText =
+        siswa.bahasa;
+
+    document.getElementById("downloadBtn").href =
+        siswa.download;
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+</script>
+
+</body>
+</html>
